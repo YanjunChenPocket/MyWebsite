@@ -3,8 +3,8 @@
 export const news: { date: string; text: string; textZh: string }[] = [
   {
     date: "12/1/2026",
-    text: "Demonstrated Strain2Force at the XR Community Demo Day at UIUC.",
-    textZh: "在 UIUC 的 XR Community Demo Day 活动中现场演示了 Strain2Force。",
+    text: "Presented a demo at the XR Community Demo Day at UIUC.",
+    textZh: "在 UIUC 的 XR Community Demo Day 活动中进行了现场演示。",
   },
   {
     date: "11/4/2026",
