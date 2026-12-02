@@ -176,10 +176,10 @@ test('pre-rendered languages have correct content, metadata, and shared links', 
   assert.deepEqual(links(english), links(chinese));
 });
 
-test('the December 1 XR demo is the newest news in both languages', async () => {
+test('the December 1 Strain2Force demo is the newest news in both languages', async () => {
   for (const [page, date, text, footer] of [
-    ['index.html', '12/1/2026', 'Presented a demo at the XR Community Demo Day at UIUC.', 'Last updated: 12/2026'],
-    ['zh/index.html', '2026.12.01', '在 UIUC 的 XR Community Demo Day 活动中进行了现场演示。', '最后更新：2026年12月'],
+    ['index.html', '12/1/2026', 'Demonstrated Strain2Force at the XR Community Demo Day at UIUC.', 'Last updated: 12/2026'],
+    ['zh/index.html', '2026.12.01', '在 UIUC 的 XR Community Demo Day 活动中现场演示了 Strain2Force。', '最后更新：2026年12月'],
   ]) {
     const html = await readFile(new URL(`../dist/${page}`, import.meta.url), 'utf8');
     const firstNews = html.match(/<li class="news-item">[\s\S]*?<\/li>/)?.[0];
