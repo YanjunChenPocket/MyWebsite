@@ -176,6 +176,13 @@ test('pre-rendered languages have correct content, metadata, and shared links', 
   assert.deepEqual(links(english), links(chinese));
 });
 
+test('shared News text stays left-aligned without stretching spaces between words', async () => {
+  const css = await readFile(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+  const newsText = css.match(/(?:^|\n)\.news-text\s*\{([^}]*)\}/)?.[1];
+  assert.ok(newsText, 'the shared News text rule must exist');
+  assert.match(newsText, /text-align:\s*left\s*;/);
+});
+
 test('the December 8 qualifying exam milestone is the newest news in both languages', async () => {
   for (const [page, date, text, footer] of [
     ['index.html', '12/8/2026', 'Passed my Ph.D. qualifying exam at UIUC!', 'Last updated: 12/2026'],

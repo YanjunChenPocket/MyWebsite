@@ -958,7 +958,7 @@ a.entry-link:active {
   font-size: 0.78rem;
   line-height: 1.5;
   color: var(--color-text-soft);
-  text-align: justify;
+  text-align: left;
 }
 
 .news-item:hover .news-date { color: #2f7fcf; }
