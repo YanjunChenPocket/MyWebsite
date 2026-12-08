@@ -165,7 +165,7 @@ test('pre-rendered languages have correct content, metadata, and shared links', 
   for (const html of [english, chinese]) {
     assert.match(html, /<img src="\/uploads\/title_LOGO.png" alt="Yanjun Chen" class="brand-logo"/);
     assert.equal([...html.matchAll(/<p class="hero-bio"/g)].length, 3);
-    assert.equal([...html.matchAll(/<li class="news-item"/g)].length, 7);
+    assert.equal([...html.matchAll(/<li class="news-item"/g)].length, 8);
     assert.match(html, /hreflang="zh-CN" href="https:\/\/chen-yanjun.cn\/"/);
     const news = html.match(/<aside class="news-sidebar"[\s\S]*?<\/aside>/)[0];
     assert.doesNotMatch(news, /<a\s/);
@@ -176,29 +176,37 @@ test('pre-rendered languages have correct content, metadata, and shared links', 
   assert.deepEqual(links(english), links(chinese));
 });
 
-test('the December 1 XR demo is the newest news in both languages', async () => {
+test('the December 8 qualifying exam milestone is the newest news in both languages', async () => {
   for (const [page, date, text, footer] of [
-    ['index.html', '12/1/2026', 'Presented a demo at the XR Community Demo Day at UIUC.', 'Last updated: 12/2026'],
-    ['zh/index.html', '2026.12.01', '在 UIUC 的 XR Community Demo Day 活动中进行了现场演示。', '最后更新：2026年12月'],
+    ['index.html', '12/8/2026', 'Passed my Ph.D. qualifying exam at UIUC!', 'Last updated: 12/2026'],
+    ['zh/index.html', '2026.12.08', '通过了 UIUC 的博士资格考试！', '最后更新：2026年12月'],
   ]) {
     const html = await readFile(new URL(`../dist/${page}`, import.meta.url), 'utf8');
     const firstNews = html.match(/<li class="news-item">[\s\S]*?<\/li>/)?.[0];
     assert.ok(firstNews?.includes(`<span class="news-date">${date}</span>`));
     assert.ok(firstNews.includes(`<span class="news-text">${text}</span>`));
-    assert.doesNotMatch(firstNews, /Strain2Force|NailBender/i);
     assert.ok(html.includes(footer));
   }
 });
 
-test('the November 4 NailBender presentation remains immediately below the new demo news', async () => {
-  for (const [page, date, text] of [
-    ['index.html', '11/4/2026', 'Presented NailBender at UIST 2026.'],
-    ['zh/index.html', '2026.11.04', '在 UIST 2026 会议上发表 NailBender 主题演讲。'],
+test('the earlier demo and presentation remain in order beneath the exam milestone', async () => {
+  for (const [page, entries] of [
+    ['index.html', [
+      ['12/1/2026', 'Presented a demo at the XR Community Demo Day at UIUC.'],
+      ['11/4/2026', 'Presented NailBender at UIST 2026.'],
+    ]],
+    ['zh/index.html', [
+      ['2026.12.01', '在 UIUC 的 XR Community Demo Day 活动中进行了现场演示。'],
+      ['2026.11.04', '在 UIST 2026 会议上发表 NailBender 主题演讲。'],
+    ]],
   ]) {
     const html = await readFile(new URL(`../dist/${page}`, import.meta.url), 'utf8');
     const newsItems = [...html.matchAll(/<li class="news-item">[\s\S]*?<\/li>/g)];
-    assert.ok(newsItems[1]?.[0].includes(`<span class="news-date">${date}</span>`));
-    assert.ok(newsItems[1][0].includes(`<span class="news-text">${text}</span>`));
+    for (const [index, [date, text]] of entries.entries()) {
+      assert.ok(newsItems[index + 1]?.[0].includes(`<span class="news-date">${date}</span>`));
+      assert.ok(newsItems[index + 1][0].includes(`<span class="news-text">${text}</span>`));
+    }
+    assert.doesNotMatch(newsItems[1][0], /Strain2Force|NailBender/i);
   }
 });
 

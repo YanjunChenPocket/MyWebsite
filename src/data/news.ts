@@ -2,6 +2,11 @@
 // Add newest items at the top of the array.
 export const news: { date: string; text: string; textZh: string }[] = [
   {
+    date: "12/8/2026",
+    text: "Passed my Ph.D. qualifying exam at UIUC!",
+    textZh: "通过了 UIUC 的博士资格考试！",
+  },
+  {
     date: "12/1/2026",
     text: "Presented a demo at the XR Community Demo Day at UIUC.",
     textZh: "在 UIUC 的 XR Community Demo Day 活动中进行了现场演示。",
