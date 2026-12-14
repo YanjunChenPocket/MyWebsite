@@ -185,8 +185,8 @@ test('shared News text stays left-aligned without stretching spaces between word
 
 test('the December 8 qualifying exam milestone is the newest news in both languages', async () => {
   for (const [page, date, text, footer] of [
-    ['index.html', '12/8/2026', 'Passed my Ph.D. qualifying exam at UIUC!', 'Last updated: 12/2026'],
-    ['zh/index.html', '2026.12.08', '通过了 UIUC 的博士资格考试！', '最后更新：2026年12月'],
+    ['index.html', '12/8/2026', 'Passed the ECE qualifying exam for Ph.D. candidacy at UIUC!', 'Last updated: 12/2026'],
+    ['zh/index.html', '2026.12.08', '顺利通过了 UIUC 电气与计算机工程系的博士资格考试！', '最后更新：2026年12月'],
   ]) {
     const html = await readFile(new URL(`../dist/${page}`, import.meta.url), 'utf8');
     const firstNews = html.match(/<li class="news-item">[\s\S]*?<\/li>/)?.[0];

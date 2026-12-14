@@ -3,8 +3,8 @@
 export const news: { date: string; text: string; textZh: string }[] = [
   {
     date: "12/8/2026",
-    text: "Passed my Ph.D. qualifying exam at UIUC!",
-    textZh: "通过了 UIUC 的博士资格考试！",
+    text: "Passed the ECE qualifying exam for Ph.D. candidacy at UIUC!",
+    textZh: "顺利通过了 UIUC 电气与计算机工程系的博士资格考试！",
   },
   {
     date: "12/1/2026",
