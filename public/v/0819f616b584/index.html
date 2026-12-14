@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1017">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; form-action 'none'">
+<title>Interactive preview · Yanjun Chen</title>
+<style id="loading">
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 46% 46%,#1b2a37,#090e14 78%);color:#eff5fa;min-height:100vh;min-height:100dvh;display:grid;place-items:center;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+article{padding:30px;max-width:420px;text-align:center}h1{font-size:22px;font-weight:550;letter-spacing:-.035em;margin:0}p{font-size:14px;color:#b5c3d1;margin:9px 0}
+progress{display:block;margin:20px auto;width:174px;height:3px;border-radius:3px;accent-color:#ffab72;border:0;background:#384852}
+progress::-webkit-progress-bar{background:#384852}progress::-webkit-progress-value{background:#ffab72}progress[hidden]{display:none}
+</style>
+</head>
+<body>
+<article role="status"><h1 id="headline">Interactive preview</h1><p id="note">Opening the 3D model…</p><progress id="progress" max="100" value="1"></progress><noscript>Enable JavaScript to open this preview.</noscript></article>
+<script>
+(async function(){
+ const msg=document.getElementById('note'),progress=document.getElementById('progress');
+ function stop(title,detail){document.getElementById('headline').textContent=title;msg.textContent=detail;progress.hidden=true}
+ window.addEventListener('hashchange',()=>location.reload());
+ const match=/^#([a-zA-Z0-9_-]{43})$/.exec(location.hash);
+ if(!match)return stop('Complete link needed','Open the original link, including everything after the # sign.');
+ if(!self.crypto?.subtle || !self.DecompressionStream)return stop('Please use a recent browser','Open the complete link in an updated version of Safari, Chrome, Edge or Firefox.');
+ let opened=false;
+ try{
+  const raw=Uint8Array.from(atob(match[1].replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const response=await fetch('./model.bin',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+  if(!response.ok)throw Error('fetch');
+  const reader=response.body.getReader(),bytes=new Uint8Array(4941923);
+  let offset=0;
+  while(true){
+   const {done,value}=await reader.read();
+   if(done)break;
+   bytes.set(value,offset);offset+=value.byteLength;
+   progress.value=5+offset*79/bytes.length;
+  }
+  if(offset!==bytes.length)throw Error('length');
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  if(Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')!=='8c7f437ed0853162f45720b837f1aea981d869cd6b900c15a0e2a5f19a3319ca')throw Error('integrity');
+  const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
+  msg.textContent='Preparing the 3D view…';progress.value=91;
+  const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const bundle=await new Response(stream).arrayBuffer();
+  const end=4+new DataView(bundle).getUint32(0,true);
+  const html=new TextDecoder().decode(new Uint8Array(bundle,4,end-4));
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const code=Array.from(doc.body.querySelectorAll('script'),el=>{el.remove();return el.textContent});
+  if(code.length!==2||!doc.getElementById('scene')||end>=bundle.byteLength)throw Error('scene');
+  progress.value=98;
+  await new Promise(resolve=>requestAnimationFrame(resolve));
+  document.title=doc.title;
+  document.head.append(doc.querySelector('style'));
+  document.getElementById('loading').remove();
+  document.body.replaceChildren(...doc.body.childNodes);
+  opened=true;
+  document.getElementById('scene').vertexData=bundle.slice(end);
+  for(const text of code){
+   const tag=document.createElement('script');tag.textContent=text;document.body.append(tag);tag.remove();
+  }
+ }catch(e){
+  if(opened){const n=document.getElementById('notice');if(n){n.hidden=false;n.textContent='Could not display the model. Reload to try again.'}return}
+  if(e.name==='OperationError')stop('Complete link needed','Check that you copied the entire link, including the part after #.');
+  else stop('Could not load the preview','Check your connection and reload the page.');
+ }
+})();
+</script>
+</body>
+</html>
