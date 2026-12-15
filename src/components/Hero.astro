@@ -40,6 +40,7 @@ const ui = getMessages(locale);
       <p class="hero-bio" set:html={hero.bio} />
       <p class="hero-bio">{hero.interests}</p>
       {hero.background && <p class="hero-bio" set:html={hero.background} />}
+      <p class="hero-collaboration">{hero.collaboration}</p>
       <div class="hero-links">
         <div class="hero-action-links">
           <a href={`mailto:${hero.email}`} class="hero-link-action hero-link-email" title={ui.emailTitle}>

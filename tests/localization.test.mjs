@@ -138,11 +138,12 @@ test('pre-rendered languages have correct content, metadata, and shared links', 
   assert.match(chinese, /<title>陈彦君<\/title>/);
   assert.match(chinese, /你好，我是陈彦君。/);
   assert.match(chinese, /韩腾教授/);
-  assert.match(chinese, /href="https:\/\/www.iscas.ac.cn\/"/);
-  assert.doesNotMatch(chinese, /english.is.cas.cn/);
+  assert.match(chinese, /我在中国科学院软件研究所担任研究助理/);
+  assert.match(chinese, /欢迎与我合作，探索触觉、可穿戴设备和机器人技术！/);
   assert.match(english, /Hi, I am Yanjun Chen./);
   assert.match(english, /Prof. Teng Han/);
-  assert.match(english, /href="http:\/\/english.is.cas.cn\/"/);
+  assert.match(english, /at the Institute of Software, Chinese Academy of Sciences\./);
+  assert.match(english, /Let’s collaborate on haptics, wearables, or robotics!/);
   assert.match(chinese, /下载简历（英文）/);
   assert.match(chinese, /<span>论文<\/span>/);
   assert.match(chinese, /<span>原文<\/span>/);
@@ -165,14 +166,14 @@ test('pre-rendered languages have correct content, metadata, and shared links', 
   for (const html of [english, chinese]) {
     assert.match(html, /<img src="\/uploads\/title_LOGO.png" alt="Yanjun Chen" class="brand-logo"/);
     assert.equal([...html.matchAll(/<p class="hero-bio"/g)].length, 3);
+    assert.doesNotMatch(html, /href="https?:\/\/(?:english\.is\.cas\.cn|www\.iscas\.ac\.cn)\//);
+    assert.match(html, /<p class="hero-collaboration">[^<]+<\/p>\s*<div class="hero-links">/);
     assert.equal([...html.matchAll(/<li class="news-item"/g)].length, 8);
     assert.match(html, /hreflang="zh-CN" href="https:\/\/chen-yanjun.cn\/"/);
     const news = html.match(/<aside class="news-sidebar"[\s\S]*?<\/aside>/)[0];
     assert.doesNotMatch(news, /<a\s/);
   }
-  // The institute link intentionally uses its Chinese homepage on .cn.
-  const links = html => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)]
-    .map(match => match[1].replace('https://www.iscas.ac.cn/', 'http://english.is.cas.cn/')).sort();
+  const links = html => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1]).sort();
   assert.deepEqual(links(english), links(chinese));
 });
 
@@ -195,6 +196,7 @@ test('the bilingual introduction keeps both research roles and degrees in the la
     assert.match(background, experience);
     assert.ok(background.endsWith(degrees));
     assert.ok(paragraphs[2].includes('href="https://www.sfu.ca/~xingdong/"'));
+    assert.ok(paragraphs[2].includes('href="https://scholar.google.co.jp/citations?user=kHKwQ9gAAAAJ&hl=en"'));
   }
 });
 

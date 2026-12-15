@@ -325,6 +325,7 @@ p { margin: 0 0 1em; }
   text-align: justify;
 }
 .hero-bio p { margin-bottom: 1em; }
+.hero-collaboration { text-wrap: balance; }
 
 /* Chinese copy uses system CJK fonts; English content stays unchanged. */
 html:lang(zh-CN) .hero-bio {

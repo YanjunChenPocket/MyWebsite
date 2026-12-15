@@ -43,8 +43,9 @@ Everything you might want to edit lives in plain files. **You should never need 
 - Both versions share the original Yanjun Chen signature logo and publication
   titles, English / romanized author names, venues, awards, assets, and resource
   links. Author ordering, bold names, and contribution stars are preserved.
-  Chinese biography and News use 陈彦君 and 韩腾. The institute link uses its
-  Chinese homepage. The CV remains the existing English PDF; its Chinese tooltip
+  Chinese biography and News use 陈彦君 and 韩腾. Both introductions show the
+  institute name as plain text and retain the link to Prof. Teng Han.
+  The CV remains the existing English PDF; its Chinese tooltip
   says so. Chinese resource buttons remain 论文 / 原文 / 视频.
 - The language switch uses flat EN / 中 text with the current language bold,
   without an underline, rounded pill, colored background, or shadow. Switching always opens
@@ -86,6 +87,7 @@ It includes the Git revision for restoring the original links and descriptions.
 Edit the three current paragraphs in `src/config.ts` (English) and `src/i18n.ts`
 (Chinese): `hero.bio` (current position), `hero.interests` (research), and
 `hero.background` (research experience and degrees).
+`hero.collaboration` is the short invitation above the contact buttons.
 
 Before the October 25, 2026 refresh, the original biography, Hero component, and
 NailBender preview date were saved in
