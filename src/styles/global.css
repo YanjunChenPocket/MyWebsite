@@ -184,7 +184,7 @@ p { margin: 0 0 1em; }
 }
 
 /* ==========================================================================
-   Header & nav
+   Header
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -200,12 +200,14 @@ p { margin: 0 0 1em; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   padding: 0.75rem var(--gutter);
   max-width: var(--max-width);
   margin: 0 auto;
 }
 
 .brand {
+  min-width: 0;
   font-family: var(--font);
   font-size: 1.1rem;
   font-weight: 600;
@@ -216,35 +218,8 @@ p { margin: 0 0 1em; }
 .brand:hover { color: var(--color-text); }
 
 .brand-logo {
-  height: 52px;
-  width: auto;
-  max-width: none;
-  display: block;
+  max-height: 52px;
 }
-
-.site-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.site-nav {
-  display: flex;
-  gap: 0;
-}
-
-.site-nav a {
-  text-decoration: none;
-  font-family: var(--font);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  color: #c0c0c0;
-  padding: 0 20px;
-  transition: color var(--transition);
-}
-.site-nav a:hover { color: #9b9b9b; }
-.site-nav a.active { color: #000000; }
 
 .language-switch {
   position: relative;
@@ -290,41 +265,13 @@ p { margin: 0 0 1em; }
   outline-offset: 3px;
 }
 
-/* With the desktop News column visible, the switch has its own right corner.
-   It leaves the centered Home / Publication navigation completely unchanged. */
-@media (min-width: 1380px) {
-  .language-switch {
-    position: absolute;
-    top: 20px;
-    left: calc(50% + var(--max-width) / 2 + 1.25rem + min(350px, (100vw - var(--max-width)) / 2 - 2.5rem) - 100px);
-  }
-}
-
 @media (max-width: 768px) {
-  .brand { display: none; }
-  .site-header-actions {
-    width: 100%;
-    gap: 0.75rem;
-  }
-  .site-nav {
-    flex: 1;
-    justify-content: space-around;
-  }
-  .site-nav a {
-    padding: 0 6px;
-    font-size: 14px;
-    letter-spacing: 0.04em;
-  }
+  .brand-logo { max-height: 36px; }
   .section { scroll-margin-top: 72px; }
 }
 
 @media (max-width: 380px) {
   .site-header-inner { padding-inline: 1rem; }
-  .site-nav a {
-    padding-inline: 4px;
-    font-size: 13px;
-    letter-spacing: 0.02em;
-  }
 }
 
 /* ==========================================================================
@@ -389,8 +336,6 @@ html:lang(zh-CN) .entry-placeholder-text {
   letter-spacing: 0.08em;
   text-indent: 0.08em;
 }
-html:lang(zh-CN) .news-item { grid-template-columns: 4.8rem 1fr; }
-html:lang(zh-CN) .news-text { text-align: left; }
 html:lang(zh-CN) .news-title { letter-spacing: 0.08em; }
 
 /* Hero buttons row */
@@ -837,29 +782,44 @@ a.entry-link:active {
    ========================================================================== */
 .news-sidebar {
   --news-marker-gutter: 0.8rem;
+  display: none;
   position: fixed;
   top: 5.5rem;
-  left: calc(50% + var(--max-width) / 2 + 1.25rem);
-  width: calc((100vw - var(--max-width)) / 2 - 2.5rem);
-  max-width: 350px;
   max-height: calc(100vh - 7rem);
-  display: flex;
   flex-direction: column;
   background: #fff;
   border: 1px solid #e8e8e8;
   border-radius: var(--radius);
   padding: 0.9rem 1rem;
-  display: none;
 }
 
-/* Show only when viewport is wide enough that the panel fits */
+/* Give News at least 17.5rem plus two 1.25rem gutters. On wider screens
+   the main column stays centered and News grows up to 350px. */
 @media (min-width: 1380px) {
-  .news-sidebar { display: flex; }
+  body:has(.news-sidebar) {
+    --news-rail: max(20rem, (100% - var(--max-width)) / 2);
+    --news-width: min(350px, var(--news-rail) - 2.5rem);
+    --news-right: calc(var(--news-rail) - var(--news-width) - 1.25rem);
+  }
+  body:has(.news-sidebar) :is(.site-header-inner, main .container) {
+    margin-right: var(--news-rail);
+  }
+  body:has(.news-sidebar) .language-switch {
+    position: absolute;
+    top: 20px;
+    right: var(--news-right);
+  }
+  body:has(.news-sidebar) .news-sidebar {
+    display: flex;
+    width: var(--news-width);
+    right: var(--news-right);
+  }
 }
 
 .news-title {
-  font-size: 1.02rem;
+  font-size: 1.125rem;
   font-weight: 700;
+  line-height: 1.5;
   letter-spacing: 0.12em;
   color: var(--color-text);
   margin: 0 0 0.6rem;
@@ -872,7 +832,7 @@ a.entry-link:active {
   margin: 0 0 0 calc(-1 * var(--news-marker-gutter));
   padding: 0;
   min-height: 0;
-  max-height: var(--news-visible-height, 18rem);
+  max-height: var(--news-visible-height, 23rem);
   overflow-y: auto;
   overscroll-behavior-y: contain;
   scrollbar-width: none;
@@ -889,8 +849,8 @@ a.entry-link:active {
 .news-item {
   position: relative;
   display: grid;
-  grid-template-columns: 3.8rem 1fr;
-  gap: 0 0.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.1875rem;
   margin: 0.15rem 0;
   padding: 0.5rem 0.55rem 0.5rem var(--news-marker-gutter);
   overflow: hidden;
@@ -944,21 +904,23 @@ a.entry-link:active {
 .news-date {
   position: relative;
   z-index: 1;
-  font-size: 0.75rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: var(--color-text-soft);
-  line-height: 1.5;
-  padding-top: 0.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  line-height: 1.4;
   transition: color 180ms ease;
 }
 
 .news-text {
   position: relative;
   z-index: 1;
-  font-size: 0.78rem;
+  font-size: 1rem;
   line-height: 1.5;
-  color: var(--color-text-soft);
+  color: #35383c;
   text-align: left;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .news-item:hover .news-date { color: #2f7fcf; }

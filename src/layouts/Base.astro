@@ -54,12 +54,7 @@ const pageDescription = description ?? site.description;
             ? <img src={site.logoImage} alt={site.brand} class="brand-logo" />
             : site.brand}
         </a>
-        <div class="site-header-actions">
-          <nav class="site-nav" aria-label={locale === 'zh-CN' ? '主导航' : 'Main navigation'}>
-            {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
-          </nav>
-          <LanguageSwitcher locale={locale} />
-        </div>
+        <LanguageSwitcher locale={locale} />
       </div>
     </header>
 

@@ -7,10 +7,6 @@ const chineseSite = {
   title: '陈彦君',
   description: '陈彦君，伊利诺伊大学厄巴纳-香槟分校电气与计算机工程专业博士三年级学生，研究方向为人机交互、触觉技术与可穿戴感知。',
   url: 'https://chen-yanjun.cn',
-  nav: [
-    { label: '首页', href: '#' },
-    { label: '学术论文', href: '#publication' },
-  ],
   hero: {
     ...site.hero,
     name: '你好，我是陈彦君。',

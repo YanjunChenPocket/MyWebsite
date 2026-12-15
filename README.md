@@ -28,7 +28,7 @@ Everything you might want to edit lives in plain files. **You should never need 
 
 | What you want to change | File to edit |
 |--|--|
-| Bio, photo, name, CV link, nav, footer | `src/config.ts` |
+| Bio, photo, name, CV link, signature, footer | `src/config.ts` |
 | Add / edit a publication | `src/content/publications/*.md` (one file per paper) |
 | Add / edit a fun project | `src/content/projects/*.md` |
 | Site colors, fonts, spacing | `src/styles/global.css` (CSS variables at the top) |
@@ -49,9 +49,10 @@ Everything you might want to edit lives in plain files. **You should never need 
 - The language switch uses flat EN / 中 text with the current language bold,
   without an underline, rounded pill, colored background, or shadow. Switching always opens
   the other domain's homepage at the top; section anchors are never copied.
-  On wide desktop screens it sits independently at the upper right, aligned
-  above News, without moving Home / Publication. Narrow screens keep it in the
-  compact header. It supports keyboard navigation, native links without
+  The header contains only the signature (which links home) and language switch.
+  On wide desktops the switch aligns with the right edge of News; on smaller
+  screens it sits beside the signature. Existing `#home` and `#publication`
+  links still work. The switch supports keyboard navigation, native links without
   JavaScript, and reduced-motion preferences.
 - Edit both `text` and `textZh` for each News item. Project awards can use
   `awardZh`; preview captions can use `previewNoteZh`.
@@ -66,7 +67,9 @@ Its manifest identifies the complete previous Git revision for recovery.
 Domain routing uses the existing Cloudflare Static Assets binding; see the
 [Cloudflare binding documentation](https://developers.cloudflare.com/workers/static-assets/binding/).
 
-The desktop News panel fits the latest three items. Scroll inside it to read older news;
+At 1380px and wider, News has its own 280–350px sidebar with an 18px heading.
+Each bold date sits above its left-aligned text, both matching the 16px biography.
+The panel fits the latest three items. Scroll inside it to read older news;
 two seconds after the pointer leaves, it smoothly returns to the top. Returning the
 pointer cancels the pending reset, and keyboard focus pauses it. Reduced-motion
 preferences disable the return animation. The blue marker appears only on hover.

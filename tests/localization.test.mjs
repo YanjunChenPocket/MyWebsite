@@ -176,11 +176,17 @@ test('pre-rendered languages have correct content, metadata, and shared links', 
   assert.deepEqual(links(english), links(chinese));
 });
 
-test('shared News text stays left-aligned without stretching spaces between words', async () => {
+test('News stacks bold dates above left-aligned text at the biography font size', async () => {
   const css = await readFile(new URL('../src/styles/global.css', import.meta.url), 'utf8');
-  const newsText = css.match(/(?:^|\n)\.news-text\s*\{([^}]*)\}/)?.[1];
-  assert.ok(newsText, 'the shared News text rule must exist');
-  assert.match(newsText, /text-align:\s*left\s*;/);
+  const rule = name => css.match(new RegExp('(?:^|\\n)\\.' + name + '\\s*\\{([^}]*)\\}'))?.[1] ?? '';
+  for (const name of ['hero-bio', 'news-date', 'news-text']) {
+    assert.match(rule(name), /font-size:\s*1rem\s*;/, name);
+  }
+  assert.match(rule('news-title'), /font-size:\s*1\.125rem\s*;/);
+  assert.match(rule('news-date'), /font-weight:\s*700\s*;/);
+  assert.match(rule('news-text'), /text-align:\s*left\s*;/);
+  assert.match(rule('news-item'), /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*;/);
+  assert.doesNotMatch(css, /html:lang\(zh-CN\) \.news-item\s*\{[^}]*grid-template-columns/);
 });
 
 test('the December 8 qualifying exam milestone is the newest news in both languages', async () => {
@@ -217,10 +223,16 @@ test('the earlier demo and presentation remain in order beneath the exam milesto
   }
 });
 
-test('both headers include accessible language links with the correct selected language', async () => {
+test('headers keep only the signature and language links; section anchors still work', async () => {
   for (const [path, locale] of [['../dist/index.html', 'en'], ['../dist/zh/index.html', 'zh-CN']]) {
     const html = await readFile(new URL(path, import.meta.url), 'utf8');
-    const languageSwitch = html.match(/<nav class="language-switch"[\s\S]*?<\/nav>/)[0];
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)[0];
+    assert.match(header, /<a href="\/" class="brand">/);
+    assert.equal([...header.matchAll(/<a\s/g)].length, 3);
+    assert.doesNotMatch(header, /site-nav|href="#/);
+    assert.match(html, /<section id="home"/);
+    assert.match(html, /<section id="publication"/);
+    const languageSwitch = header.match(/<nav class="language-switch"[\s\S]*?<\/nav>/)[0];
     assert.match(languageSwitch, new RegExp(`data-language="${locale}"`));
     assert.match(languageSwitch, /href="https:\/\/chen-yanjun.com\/" lang="en" hreflang="en"/);
     assert.match(languageSwitch, /href="https:\/\/chen-yanjun.cn\/" lang="zh-CN" hreflang="zh-CN"/);

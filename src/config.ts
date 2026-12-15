@@ -1,5 +1,5 @@
 // English site-wide content lives here; Chinese copy is in src/i18n.ts.
-// Edit the bio, title, navigation, or links without changing component code.
+// Edit the bio, title, or links without changing component code.
 
 export const site = {
   // <head> metadata
@@ -10,10 +10,6 @@ export const site = {
 
   // Header
   brand: 'Yanjun Chen',
-  nav: [
-    { label: 'Home', href: '#' },
-    { label: 'Publication', href: '#publication' },
-  ],
 
   // Header logo image (placed in public/uploads/). Set to '' to use brand text instead.
   logoImage: '/uploads/title_LOGO.png',
