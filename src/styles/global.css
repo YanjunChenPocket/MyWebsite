@@ -822,7 +822,9 @@ a.entry-link:active {
   line-height: 1.5;
   letter-spacing: 0.12em;
   color: var(--color-text);
-  margin: 0 0 0.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  margin: 0 0 0.25rem;
   flex-shrink: 0;
 }
 
@@ -905,9 +907,9 @@ a.entry-link:active {
   position: relative;
   z-index: 1;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--color-text);
+  color: #64748b;
   line-height: 1.4;
   transition: color 180ms ease;
 }
@@ -923,7 +925,7 @@ a.entry-link:active {
   overflow-wrap: anywhere;
 }
 
-.news-item:hover .news-date { color: #2f7fcf; }
+.news-item:hover .news-date { color: #2468a8; }
 
 @media (prefers-reduced-motion: reduce) {
   .language-switch a { transition: none; }

@@ -176,14 +176,17 @@ test('pre-rendered languages have correct content, metadata, and shared links', 
   assert.deepEqual(links(english), links(chinese));
 });
 
-test('News stacks bold dates above left-aligned text at the biography font size', async () => {
+test('News distinguishes the heading from muted semibold dates and left-aligned text', async () => {
   const css = await readFile(new URL('../src/styles/global.css', import.meta.url), 'utf8');
   const rule = name => css.match(new RegExp('(?:^|\\n)\\.' + name + '\\s*\\{([^}]*)\\}'))?.[1] ?? '';
   for (const name of ['hero-bio', 'news-date', 'news-text']) {
     assert.match(rule(name), /font-size:\s*1rem\s*;/, name);
   }
   assert.match(rule('news-title'), /font-size:\s*1\.125rem\s*;/);
-  assert.match(rule('news-date'), /font-weight:\s*700\s*;/);
+  assert.match(rule('news-title'), /font-weight:\s*700\s*;/);
+  assert.match(rule('news-title'), /border-bottom:\s*1px solid/);
+  assert.match(rule('news-date'), /font-weight:\s*600\s*;/);
+  assert.match(rule('news-date'), /color:\s*#64748b\s*;/);
   assert.match(rule('news-text'), /text-align:\s*left\s*;/);
   assert.match(rule('news-item'), /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*;/);
   assert.doesNotMatch(css, /html:lang\(zh-CN\) \.news-item\s*\{[^}]*grid-template-columns/);

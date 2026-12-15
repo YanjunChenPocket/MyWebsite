@@ -68,7 +68,8 @@ Domain routing uses the existing Cloudflare Static Assets binding; see the
 [Cloudflare binding documentation](https://developers.cloudflare.com/workers/static-assets/binding/).
 
 At 1380px and wider, News has its own 280–350px sidebar with an 18px heading.
-Each bold date sits above its left-aligned text, both matching the 16px biography.
+A light divider separates the heading from the list. Muted blue-gray, semibold
+dates sit above left-aligned text, both matching the 16px biography.
 The panel fits the latest three items. Scroll inside it to read older news;
 two seconds after the pointer leaves, it smoothly returns to the top. Returning the
 pointer cancels the pending reset, and keyboard focus pauses it. Reduced-motion
