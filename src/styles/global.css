@@ -288,6 +288,7 @@ p { margin: 0 0 1em; }
   aspect-ratio: 1 / 1;
   max-width: 300px;
   height: auto;
+  transform: translateY(-1rem);
   border-radius: 50%;
   object-fit: cover;
   background: #f5f5f5;
@@ -448,6 +449,7 @@ html:lang(zh-CN) .news-title { letter-spacing: 0.08em; }
   .hero-photo {
     margin: 0 auto;
     max-width: 260px;
+    transform: translateY(-0.25rem);
   }
   .hero-links,
   .hero-action-links,
