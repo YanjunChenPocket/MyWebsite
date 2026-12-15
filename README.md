@@ -80,6 +80,13 @@ regular-weight labels. Their dimensions remain 80 × 38 px.
 
 ### Biography archive
 
+The English and Chinese introductions before the December 14, 2026 refresh
+are saved in [the bilingual snapshot](archives/2026-12-14-before-bio-update/biography.txt).
+It includes the Git revision for restoring the original links and descriptions.
+Edit the three current paragraphs in `src/config.ts` (English) and `src/i18n.ts`
+(Chinese): `hero.bio` (current position), `hero.interests` (research), and
+`hero.background` (research experience and degrees).
+
 Before the October 25, 2026 refresh, the original biography, Hero component, and
 NailBender preview date were saved in
 [`archives/2026-10-25-before-bio-update/`](archives/2026-10-25-before-bio-update/).
@@ -87,9 +94,7 @@ These source snapshots are also tracked in Git and are not served by the website
 `biography.txt` is a readable plain-text copy of the previous introduction.
 `manifest.json` records the original commit, source-file mapping, and recovery notes.
 
-The current introduction has three fields in `src/config.ts`: `hero.bio` (current
-position), `hero.interests` (research), and `hero.background` (previous experience).
-To restore only the old biography, copy `hero.bio` and `hero.interests` from the
+To restore only the pre-October biography, copy `hero.bio` and `hero.interests` from the
 archived `config.ts.txt` and set `hero.background` to an empty string. Preserve any
 unrelated changes made since the archive. The archived `Hero.astro.txt` also retains
 the original two-paragraph layout if it is needed later.

@@ -176,6 +176,28 @@ test('pre-rendered languages have correct content, metadata, and shared links', 
   assert.deepEqual(links(english), links(chinese));
 });
 
+test('the bilingual introduction keeps both research roles and degrees in the last paragraph', async () => {
+  for (const [page, role, research, experience, degrees] of [
+    ['index.html', 'I am a Ph.D. student', 'capture human touch and deliver tactile feedback',
+      /^Before starting my Ph\.D\., I was an academic visitor in Prof\. Xing-Dong Yang’s group at Simon Fraser University.*research assistant with Prof\. Teng Han at the Institute of Software, Chinese Academy of Sciences/,
+      'I received my M.S. from the University of Illinois Urbana-Champaign and my B.E. from Chengdu University of Information Technology.'],
+    ['zh/index.html', '电气与计算机工程专业的博士生', '捕捉触摸动作并提供触觉反馈',
+      /^读博前，我曾在加拿大西蒙菲莎大学 Xing-Dong Yang 教授的课题组进行学术访问.*中国科学院软件研究所担任研究助理.*韩腾教授/,
+      '我在伊利诺伊大学厄巴纳-香槟分校获得理学硕士学位，在成都信息工程大学获得工学学士学位。'],
+  ]) {
+    const html = await readFile(new URL('../dist/' + page, import.meta.url), 'utf8');
+    assert.doesNotMatch(html, /third-year|博士三年级/i);
+    const paragraphs = [...html.matchAll(/<p class="hero-bio">([\s\S]*?)<\/p>/g)].map(m => m[1]);
+    const [current, interests, background] = paragraphs.map(p => p.replace(/<[^>]+>/g, ''));
+    assert.doesNotMatch(paragraphs.join(''), /UIUC/);
+    assert.ok(current.includes(role));
+    assert.ok(interests.includes(research));
+    assert.match(background, experience);
+    assert.ok(background.endsWith(degrees));
+    assert.ok(paragraphs[2].includes('href="https://www.sfu.ca/~xingdong/"'));
+  }
+});
+
 test('News distinguishes the heading from muted semibold dates and left-aligned text', async () => {
   const css = await readFile(new URL('../src/styles/global.css', import.meta.url), 'utf8');
   const rule = name => css.match(new RegExp('(?:^|\\n)\\.' + name + '\\s*\\{([^}]*)\\}'))?.[1] ?? '';

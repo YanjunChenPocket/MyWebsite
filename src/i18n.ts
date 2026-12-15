@@ -5,14 +5,14 @@ export type Locale = 'en' | 'zh-CN';
 const chineseSite = {
   ...site,
   title: '陈彦君',
-  description: '陈彦君，伊利诺伊大学厄巴纳-香槟分校电气与计算机工程专业博士三年级学生，研究方向为人机交互、触觉技术与可穿戴感知。',
+  description: '陈彦君，伊利诺伊大学厄巴纳-香槟分校电气与计算机工程专业博士生，研究方向为人机交互、触觉技术与可穿戴感知。',
   url: 'https://chen-yanjun.cn',
   hero: {
     ...site.hero,
     name: '你好，我是陈彦君。',
-    bio: `我目前是伊利诺伊大学厄巴纳-香槟分校（UIUC）<a href="https://ece.illinois.edu/" target="_blank" rel="noopener">电气与计算机工程</a>专业的博士三年级学生，在 <a href="https://www.interactivedisplaylab.com/" target="_blank" rel="noopener">Interactive Display Lab</a> 从事研究，导师是 <a href="https://www.craig-shultz.com/" target="_blank" rel="noopener">Craig Shultz 教授</a>。`,
-    interests: '我的研究方向是人机交互（HCI），重点关注触觉技术与可穿戴感知。我设计并开发小型化的感知与触觉系统，用于感知人的交互行为并提供物理反馈，让人与数字及物理环境之间的交互更加自然。',
-    background: `此前，我曾在<a href="https://www.iscas.ac.cn/" target="_blank" rel="noopener">中国科学院软件研究所</a>担任研究助理，与<a href="https://scholar.google.co.jp/citations?user=kHKwQ9gAAAAJ&hl=en" target="_blank" rel="noopener">韩腾教授</a>合作。我本科毕业于成都信息工程大学计算机科学与技术专业，获工学学士学位。`,
+    bio: `我目前是伊利诺伊大学厄巴纳-香槟分校<a href="https://ece.illinois.edu/" target="_blank" rel="noopener">电气与计算机工程</a>专业的博士生，在 <a href="https://www.interactivedisplaylab.com/" target="_blank" rel="noopener">Interactive Display Lab</a> 从事研究，导师是 <a href="https://www.craig-shultz.com/" target="_blank" rel="noopener">Craig Shultz 教授</a>。`,
+    interests: '我的研究方向是人机交互（HCI），重点关注触觉技术与可穿戴感知。我设计并开发小型化的传感与触觉系统，用于捕捉触摸动作并提供触觉反馈。我尤其关注如何通过可穿戴界面，让人们更自然地与物理世界和数字环境交互。',
+    background: `读博前，我曾在加拿大西蒙菲莎大学 <a href="https://www.sfu.ca/~xingdong/" target="_blank" rel="noopener">Xing-Dong Yang 教授</a>的课题组进行学术访问。此前，我在<a href="https://www.iscas.ac.cn/" target="_blank" rel="noopener">中国科学院软件研究所</a>担任研究助理，与<a href="https://scholar.google.co.jp/citations?user=kHKwQ9gAAAAJ&hl=en" target="_blank" rel="noopener">韩腾教授</a>合作。我在伊利诺伊大学厄巴纳-香槟分校获得理学硕士学位，在成都信息工程大学获得工学学士学位。`,
   },
   footer: `© ${new Date().getFullYear()} 陈彦君 | 最后更新：2026年12月`,
 };

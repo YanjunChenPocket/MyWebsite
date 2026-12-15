@@ -1,0 +1,25 @@
+Previous homepage biographies
+Archived: December 14, 2026 (America/Chicago)
+Source commit: 7038042cc8c683568a07b015bf27b74c6365f897
+To recover the linked text, copy only description and hero.bio, hero.interests,
+and hero.background from src/config.ts and src/i18n.ts at the commit above.
+
+English — chen-yanjun.com
+
+Hi, I am Yanjun Chen.
+
+I am a third-year Ph.D. student in Electrical and Computer Engineering at the University of Illinois Urbana-Champaign, working with Prof. Craig Shultz in the Interactive Display Lab.
+
+My research focuses on human-computer interaction (HCI), particularly haptics and wearable sensing. I design and develop compact sensing and haptic systems that capture human interactions and provide physical feedback, enabling more natural interactions with digital and physical environments.
+
+Previously, I was a Research Assistant at the Institute of Software, Chinese Academy of Sciences, working with Prof. Teng Han. I received my B.E. in Computer Science and Technology from Chengdu University of Information Technology.
+
+中文 — chen-yanjun.cn
+
+你好，我是陈彦君。
+
+我目前是伊利诺伊大学厄巴纳-香槟分校（UIUC）电气与计算机工程专业的博士三年级学生，在 Interactive Display Lab 从事研究，导师是 Craig Shultz 教授。
+
+我的研究方向是人机交互（HCI），重点关注触觉技术与可穿戴感知。我设计并开发小型化的感知与触觉系统，用于感知人的交互行为并提供物理反馈，让人与数字及物理环境之间的交互更加自然。
+
+此前，我曾在中国科学院软件研究所担任研究助理，与韩腾教授合作。我本科毕业于成都信息工程大学计算机科学与技术专业，获工学学士学位。
