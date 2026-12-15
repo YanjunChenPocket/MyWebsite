@@ -145,12 +145,12 @@ test('pre-rendered languages have correct content, metadata, and shared links', 
   assert.match(english, /at the Institute of Software, Chinese Academy of Sciences\./);
   assert.match(english, /Let’s collaborate on haptics, wearables, or robotics!/);
   assert.match(chinese, /下载简历（英文）/);
-  assert.match(chinese, /<span>论文<\/span>/);
-  assert.match(chinese, /<span>原文<\/span>/);
+  assert.match(english, /<h2 class="section-title">Fun Projects<\/h2>/);
+  assert.match(chinese, /<h2 class="section-title">趣味项目<\/h2>/);
+  assert.match(chinese, /<span>视频<\/span>/);
+  assert.match(chinese, /下载论文（PDF）/);
   assert.match(chinese, /查看出版页面（DOI）/);
-  assert.doesNotMatch(chinese, /<span>(pdf|doi)<\/span>/);
-  assert.match(english, /<span>pdf<\/span>/);
-  assert.match(english, /<span>doi<\/span>/);
+  assert.doesNotMatch(chinese, /<span>(论文|原文)<\/span>/);
   assert.match(chinese, /NailBender: Exploring Nail Flexion for Haptic Input and Output/);
   assert.match(chinese, /Chutian Jiang\*/);
   assert.match(chinese, /<strong>Yanjun Chen<\/strong>\*/);
@@ -164,11 +164,13 @@ test('pre-rendered languages have correct content, metadata, and shared links', 
   assert.match(chinese, /发表 NailBender 主题演讲/);
   assert.doesNotMatch(chinese, /活动中介绍 NailBender/);
   for (const html of [english, chinese]) {
+    assert.match(html, /<span>pdf<\/span>/);
+    assert.match(html, /<span>doi<\/span>/);
     assert.match(html, /<img src="\/uploads\/title_LOGO.png" alt="Yanjun Chen" class="brand-logo"/);
     assert.equal([...html.matchAll(/<p class="hero-bio"/g)].length, 3);
     assert.doesNotMatch(html, /href="https?:\/\/(?:english\.is\.cas\.cn|www\.iscas\.ac\.cn)\//);
     assert.match(html, /<p class="hero-collaboration">[^<]+<\/p>\s*<div class="hero-links">/);
-    assert.equal([...html.matchAll(/<li class="news-item"/g)].length, 8);
+    assert.equal([...html.matchAll(/<li class="news-item"/g)].length, 9);
     assert.match(html, /hreflang="zh-CN" href="https:\/\/chen-yanjun.cn\/"/);
     const news = html.match(/<aside class="news-sidebar"[\s\S]*?<\/aside>/)[0];
     assert.doesNotMatch(news, /<a\s/);
@@ -210,7 +212,8 @@ test('News distinguishes the heading from muted semibold dates and left-aligned 
   assert.match(rule('news-title'), /font-weight:\s*700\s*;/);
   assert.match(rule('news-title'), /border-bottom:\s*1px solid/);
   assert.match(rule('news-date'), /font-weight:\s*600\s*;/);
-  assert.match(rule('news-date'), /color:\s*#64748b\s*;/);
+  assert.match(css, /--color-text-muted:\s*#64748b\s*;/);
+  assert.match(rule('news-date'), /color:\s*var\(--color-text-muted\)\s*;/);
   assert.match(rule('news-text'), /text-align:\s*left\s*;/);
   assert.match(rule('news-item'), /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*;/);
   assert.doesNotMatch(css, /html:lang\(zh-CN\) \.news-item\s*\{[^}]*grid-template-columns/);
@@ -247,6 +250,18 @@ test('the earlier demo and presentation remain in order beneath the exam milesto
       assert.ok(newsItems[index + 1][0].includes(`<span class="news-text">${text}</span>`));
     }
     assert.doesNotMatch(newsItems[1][0], /Strain2Force|NailBender/i);
+  }
+});
+
+test('the ECE master’s degree uses a month-only date in both News lists', async () => {
+  for (const [page, date, text] of [
+    ['index.html', '8/2026', 'Earned my M.S. in Electrical and Computer Engineering from UIUC!'],
+    ['zh/index.html', '2026.08', '获得 UIUC 电气与计算机工程专业的理学硕士学位！'],
+  ]) {
+    const html = await readFile(new URL(`../dist/${page}`, import.meta.url), 'utf8');
+    const item = [...html.matchAll(/<li class="news-item">[\s\S]*?<\/li>/g)]
+      .find(([row]) => row.includes(text));
+    assert.ok(item?.[0].includes(`<span class="news-date">${date}</span>`));
   }
 });
 

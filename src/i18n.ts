@@ -20,7 +20,7 @@ const chineseSite = {
 
 const messages = {
   en: {
-    publications: 'Publications', demonstrations: 'Demonstrations',
+    publications: 'Publications', projects: 'Fun Projects',
     news: 'NEWS', newsScroll: 'Recent news. Scroll for more.',
     email: 'Email', emailTitle: 'Send Email', cv: 'CV', cvTitle: 'Download CV',
     scholar: 'Google Scholar', video: 'video', playVideo: 'Play video',
@@ -30,11 +30,11 @@ const messages = {
     notFoundTitle: 'Page Not Found', notFound: 'Page not found.', backHome: '← Back to home',
   },
   'zh-CN': {
-    publications: '学术论文', demonstrations: '项目展示',
+    publications: '学术论文', projects: '趣味项目',
     news: '最新动态', newsScroll: '最新动态，滚动查看更多。',
     email: '邮箱', emailTitle: '发送邮件', cv: '简历', cvTitle: '下载简历（英文）',
     scholar: 'Google 学术', video: '视频', playVideo: '播放视频',
-    pdf: '论文', doi: '原文', pdfTitle: '下载论文（PDF）', doiTitle: '查看出版页面（DOI）',
+    pdf: 'pdf', doi: 'doi', pdfTitle: '下载论文（PDF）', doiTitle: '查看出版页面（DOI）',
     pdfSoon: '论文 PDF 即将公开', doiSoon: 'DOI 即将公开',
     previewSoon: '预览即将公开', soon: '敬请期待',
     notFoundTitle: '页面未找到', notFound: '抱歉，未找到此页面。', backHome: '← 返回首页',
@@ -51,6 +51,7 @@ export function getMessages(locale: Locale = 'en') {
 
 export function formatNewsDate(date: string, locale: Locale) {
   if (locale === 'en') return date;
-  const [month, day, year] = date.split('/');
-  return `${year}.${month.padStart(2, '0')}.${day.padStart(2, '0')}`;
+  const parts = date.split('/');
+  const year = parts.pop();
+  return [year, ...parts.map(part => part.padStart(2, '0'))].join('.');
 }

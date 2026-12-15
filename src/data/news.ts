@@ -1,5 +1,6 @@
 // Edit this file to update the News panel.
 // Add newest items at the top of the array.
+// Use M/D/YYYY, or M/YYYY when only the month is known.
 export const news: { date: string; text: string; textZh: string }[] = [
   {
     date: "12/8/2026",
@@ -25,6 +26,11 @@ export const news: { date: string; text: string; textZh: string }[] = [
     date: "8/9/2026",
     text: "“NailBender: Exploring Nail Flexion for Haptic Input and Output” was accepted to UIST 2026.",
     textZh: "论文“NailBender: Exploring Nail Flexion for Haptic Input and Output”获 UIST 2026 接收。",
+  },
+  {
+    date: "8/2026",
+    text: "Earned my M.S. in Electrical and Computer Engineering from UIUC!",
+    textZh: "获得 UIUC 电气与计算机工程专业的理学硕士学位！",
   },
   {
     date: "4/6/2026",

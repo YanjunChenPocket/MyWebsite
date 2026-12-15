@@ -46,7 +46,7 @@ Everything you might want to edit lives in plain files. **You should never need 
   Chinese biography and News use 陈彦君 and 韩腾. Both introductions show the
   institute name as plain text and retain the link to Prof. Teng Han.
   The CV remains the existing English PDF; its Chinese tooltip
-  says so. Chinese resource buttons remain 论文 / 原文 / 视频.
+  says so. Chinese resource buttons read pdf / doi / 视频.
 - The language switch uses flat EN / 中 text with the current language bold,
   without an underline, rounded pill, colored background, or shadow. Switching always opens
   the other domain's homepage at the top; section anchors are never copied.
@@ -55,7 +55,8 @@ Everything you might want to edit lives in plain files. **You should never need 
   screens it sits beside the signature. Existing `#home` and `#publication`
   links still work. The switch supports keyboard navigation, native links without
   JavaScript, and reduced-motion preferences.
-- Edit both `text` and `textZh` for each News item. Project awards can use
+- Edit both `text` and `textZh` for each News item. Dates can be `M/D/YYYY`
+  or `M/YYYY` for month-only milestones. Project awards can use
   `awardZh`; preview captions can use `previewNoteZh`.
 - Preview Chinese locally at `/zh/`. `worker/localized.js` handles domain routing,
   then delegates to the existing media worker; `wrangler.jsonc` selects this entry.
@@ -76,8 +77,8 @@ two seconds after the pointer leaves, it smoothly returns to the top. Returning 
 pointer cancels the pending reset, and keyboard focus pauses it. Reduced-motion
 preferences disable the return animation. The blue marker appears only on hover.
 
-Publication buttons use soft coral (PDF), apricot (DOI), and blue (Video), with dark,
-regular-weight labels. Their dimensions remain 80 × 38 px.
+Publication buttons use lighter tints of Email (PDF), CV (DOI), and Google
+Scholar (Video). All three keep dark, regular-weight labels at 80 × 38 px.
 
 ### Biography archive
 
@@ -87,7 +88,8 @@ It includes the Git revision for restoring the original links and descriptions.
 Edit the three current paragraphs in `src/config.ts` (English) and `src/i18n.ts`
 (Chinese): `hero.bio` (current position), `hero.interests` (research), and
 `hero.background` (research experience and degrees).
-`hero.collaboration` is the short invitation above the contact buttons.
+`hero.collaboration` is the short invitation above the contact buttons,
+separated from the biography by a thin light-gray rule.
 
 Before the October 25, 2026 refresh, the original biography, Hero component, and
 NailBender preview date were saved in
@@ -192,7 +194,7 @@ ffmpeg -i nailbender-original.mp4 -map 0:v:0 -vf "scale=960:540:flags=lanczos,fp
 
 - News now leads with “Presented NailBender at UIST 2026.” dated November 4,
   with the corresponding Chinese copy on `.cn`.
-- The NailBender PDF / 论文 button now opens the same-origin file
+- The NailBender pdf button now opens the same-origin file
   `public/uploads/NailBender-Exploring-Nail-Flexion-for-Haptic-Input-and-Output.pdf`,
   matching the other papers. Neither language version depends on Google Drive.
   The DOI, YouTube link, and compressed preview remain unchanged.

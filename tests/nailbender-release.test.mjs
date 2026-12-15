@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-for (const [page, pdfLabel, doiLabel] of [['index.html', 'pdf', 'doi'], ['zh/index.html', '论文', '原文']]) {
+for (const page of ['index.html', 'zh/index.html']) {
   test(`${page} shows the released NailBender PDF, preview, and DOI`, async () => {
     const html = await readFile(new URL(`../dist/${page}`, import.meta.url), 'utf8');
     const card = html.match(/<article class="entry">[\s\S]*?<\/article>/)?.[0];
@@ -14,9 +14,9 @@ for (const [page, pdfLabel, doiLabel] of [['index.html', 'pdf', 'doi'], ['zh/ind
     const pdfButton = card.match(/<a [^>]*class="entry-link entry-link-pdf"[^>]*>[\s\S]*?<\/a>/)?.[0];
     assert.ok(pdfButton, 'The NailBender PDF button must be enabled');
     assert.ok(pdfButton.includes('href="/uploads/NailBender-Exploring-Nail-Flexion-for-Haptic-Input-and-Output.pdf"'));
-    assert.ok(pdfButton.includes(`<span>${pdfLabel}</span>`));
+    assert.ok(pdfButton.includes('<span>pdf</span>'));
     assert.doesNotMatch(card, /entry-link-disabled|aria-disabled="true"|drive\.google\.com/);
-    assert.match(card, new RegExp(`<a href="https://dl\\.acm\\.org/doi/10\\.1145/3830398\\.3830525" class="entry-link entry-link-doi"[^>]*>[\\s\\S]*?<span>${doiLabel}</span>`));
+    assert.match(card, /<a href="https:\/\/dl\.acm\.org\/doi\/10\.1145\/3830398\.3830525" class="entry-link entry-link-doi"[^>]*>[\s\S]*?<span>doi<\/span>/);
     assert.match(card, /href="https:\/\/www.youtube.com\/watch\?v=PtVEMRXrico"/);
     assert.doesNotMatch(card, /entry-placeholder|NailBender-soon|preview-note/);
     assert.match(html, /href="\/uploads\/Yanjun_Chen.pdf\?v=20261031"/);
