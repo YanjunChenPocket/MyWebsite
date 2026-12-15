@@ -253,15 +253,16 @@ test('the earlier demo and presentation remain in order beneath the exam milesto
   }
 });
 
-test('the ECE master’s degree uses a month-only date in both News lists', async () => {
-  for (const [page, date, text] of [
-    ['index.html', '8/2026', 'Earned my M.S. in Electrical and Computer Engineering from UIUC!'],
-    ['zh/index.html', '2026.08', '获得 UIUC 电气与计算机工程专业的理学硕士学位！'],
+test('the August 10 M.S. conferral precedes the August 9 acceptance in both News lists', async () => {
+  for (const [page, date, acceptanceDate, text] of [
+    ['index.html', '8/10/2026', '8/9/2026', 'Earned my M.S. in Electrical and Computer Engineering from UIUC!'],
+    ['zh/index.html', '2026.08.10', '2026.08.09', '获得 UIUC 电气与计算机工程专业的理学硕士学位！'],
   ]) {
     const html = await readFile(new URL(`../dist/${page}`, import.meta.url), 'utf8');
-    const item = [...html.matchAll(/<li class="news-item">[\s\S]*?<\/li>/g)]
-      .find(([row]) => row.includes(text));
-    assert.ok(item?.[0].includes(`<span class="news-date">${date}</span>`));
+    const items = html.match(/<li class="news-item">[\s\S]*?<\/li>/g);
+    const degree = items.findIndex(row => row.includes(text));
+    assert.ok(degree >= 0 && items[degree].includes(`<span class="news-date">${date}</span>`));
+    assert.ok(items.findIndex(row => row.includes(`<span class="news-date">${acceptanceDate}</span>`)) > degree);
   }
 });
 
