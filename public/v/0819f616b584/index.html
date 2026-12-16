@@ -29,9 +29,9 @@ progress::-webkit-progress-bar{background:#384852}progress::-webkit-progress-val
  try{
   const raw=Uint8Array.from(atob(match[1].replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  const response=await fetch('./model.bin',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+  const response=await fetch('./model.bin?v=0e204aef3ef4',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
   if(!response.ok)throw Error('fetch');
-  const reader=response.body.getReader(),bytes=new Uint8Array(4941923);
+  const reader=response.body.getReader(),bytes=new Uint8Array(4924527);
   let offset=0;
   while(true){
    const {done,value}=await reader.read();
@@ -41,7 +41,7 @@ progress::-webkit-progress-bar{background:#384852}progress::-webkit-progress-val
   }
   if(offset!==bytes.length)throw Error('length');
   const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
-  if(Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')!=='8c7f437ed0853162f45720b837f1aea981d869cd6b900c15a0e2a5f19a3319ca')throw Error('integrity');
+  if(Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')!=='0e204aef3ef426f47972b2e483f66e2c2a0abee6dc039387a68ce769fee51822')throw Error('integrity');
   const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
   msg.textContent='Preparing the 3D view…';progress.value=91;
   const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
