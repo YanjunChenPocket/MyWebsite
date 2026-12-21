@@ -17,7 +17,7 @@ export const site = {
   // Hero / About section
   hero: {
     name: 'Hi, I am Yanjun Chen.',
-    photo: '/uploads/cropped-me.png',
+    photo: '/uploads/yanjun-portrait.webp',
     cvUrl: '/uploads/Yanjun_Chen.pdf?v=20261031',
     googleScholarUrl: 'https://scholar.google.com/citations?user=EvPrj_QAAAAJ',
     linkedinUrl: 'https://www.linkedin.com/in/yanjunc/',

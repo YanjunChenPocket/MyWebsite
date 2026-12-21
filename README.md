@@ -152,7 +152,10 @@ Your existing PDFs, videos, and images currently live at
 2. Drop the files into this repo's `public/uploads/` folder.
 3. The Markdown files already reference them at `/uploads/<filename>` — no path changes needed.
 
-You also need a profile photo (`me.png`) and headshot (`cropped-me.png`) in `public/uploads/`. The headshot is used as the favicon and the hero photo.
+Both homepages use `public/uploads/yanjun-portrait.webp` and the matching
+64px favicon `yanjun-portrait-icon.png`, exported from `Myphoto.png`.
+The square framing and 18px corner radius are set by `.hero-photo` in CSS.
+The previous portrait remains available at `public/uploads/cropped-me.png`.
 
 ### Tip: shrink those preview videos
 
