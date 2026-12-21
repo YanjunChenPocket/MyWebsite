@@ -131,12 +131,16 @@ test('pre-rendered languages have correct content, metadata, and shared links', 
   const chinese = await readFile(new URL('../dist/zh/index.html', import.meta.url), 'utf8');
   assert.match(english, /<html lang="en">/);
   assert.match(chinese, /<html lang="zh-CN">/);
+  const tabIcon = html => html.match(/<link rel="icon"[^>]*href="([^"]+)"/)?.[1];
+  assert.match(tabIcon(english), /^\/_astro\/favicon\.[\w-]+\.png$/);
+  assert.equal(tabIcon(chinese), tabIcon(english));
   assert.match(english, /rel="canonical" href="https:\/\/chen-yanjun.com"/);
   assert.match(chinese, /rel="canonical" href="https:\/\/chen-yanjun.cn"/);
   assert.match(english, /My research focuses on human-computer interaction/);
-  assert.match(chinese, /我的研究方向是人机交互/);
+  assert.match(chinese, /我的研究方向为人机交互/);
+  assert.match(chinese, /我重点关注如何通过可穿戴界面/);
   assert.match(chinese, /<title>陈彦君<\/title>/);
-  assert.match(chinese, /你好，我是陈彦君。/);
+  assert.match(chinese, /你好，我叫陈彦君。/);
   assert.match(chinese, /韩腾教授/);
   assert.match(chinese, /我在中国科学院软件研究所担任研究助理/);
   assert.match(chinese, /欢迎与我合作，探索触觉、可穿戴设备和机器人技术！/);
@@ -185,7 +189,7 @@ test('the bilingual introduction keeps both research roles and degrees in the la
       /^Before starting my Ph\.D\., I was an academic visitor in Prof\. Xing-Dong Yang’s group at Simon Fraser University.*research assistant with Prof\. Teng Han at the Institute of Software, Chinese Academy of Sciences/,
       'I received my M.S. from the University of Illinois Urbana-Champaign and my B.E. from Chengdu University of Information Technology.'],
     ['zh/index.html', '电气与计算机工程专业的博士生', '捕捉触摸动作并提供触觉反馈',
-      /^读博前，我曾在加拿大西蒙菲莎大学 Xing-Dong Yang 教授的课题组进行学术访问.*中国科学院软件研究所担任研究助理.*韩腾教授/,
+      /^此前，我曾在加拿大西蒙菲莎大学 Xing-Dong Yang 教授的实验室进行学术访问。访学前，我在中国科学院软件研究所担任研究助理.*韩腾教授/,
       '我在伊利诺伊大学厄巴纳-香槟分校获得理学硕士学位，在成都信息工程大学获得工学学士学位。'],
   ]) {
     const html = await readFile(new URL('../dist/' + page, import.meta.url), 'utf8');
