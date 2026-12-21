@@ -916,8 +916,8 @@ a.entry-link:active {
   position: relative;
   z-index: 1;
   font-size: 1rem;
-  line-height: 1.5;
-  color: var(--color-text);
+  line-height: 1.6;
+  color: #475569;
   text-align: left;
   text-wrap: balance;
   overflow-wrap: anywhere;

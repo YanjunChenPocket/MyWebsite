@@ -214,6 +214,8 @@ test('News distinguishes the heading from muted semibold dates and left-aligned 
   assert.match(rule('news-date'), /font-weight:\s*600\s*;/);
   assert.match(css, /--color-text-muted:\s*#64748b\s*;/);
   assert.match(rule('news-date'), /color:\s*var\(--color-text-muted\)\s*;/);
+  assert.match(rule('news-text'), /color:\s*#475569\s*;/);
+  assert.match(rule('news-text'), /line-height:\s*1\.6\s*;/);
   assert.match(rule('news-text'), /text-align:\s*left\s*;/);
   assert.match(rule('news-item'), /grid-template-columns:\s*minmax\(0,\s*1fr\)\s*;/);
   assert.doesNotMatch(css, /html:lang\(zh-CN\) \.news-item\s*\{[^}]*grid-template-columns/);
