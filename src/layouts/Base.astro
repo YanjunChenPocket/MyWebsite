@@ -1,6 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
-import homeIcon from '../assets/favicon.svg';
+import wavingHandIcon from '../assets/favicon.svg';
 import '../styles/global.css';
 import { getSite, getMessages, type Locale } from '../i18n';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
@@ -16,7 +16,7 @@ const site = getSite(locale);
 const ui = getMessages(locale);
 const pageTitle = title ? `${title} — ${site.brand}` : site.title;
 const pageDescription = description ?? site.description;
-const favicon = await getImage({ src: homeIcon, format: 'png', width: 64 });
+const favicon = await getImage({ src: wavingHandIcon, format: 'png', width: 64 });
 ---
 
 <!doctype html>

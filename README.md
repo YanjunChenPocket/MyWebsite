@@ -153,8 +153,9 @@ Your existing PDFs, videos, and images currently live at
 3. The Markdown files already reference them at `/uploads/<filename>` — no path changes needed.
 
 Both homepages use `public/uploads/yanjun-portrait.webp`, exported from `Myphoto.png`.
-The shared 64px browser tab icon is built separately from `src/assets/favicon.svg`
-([Bootstrap Icons: House door fill](https://icons.getbootstrap.com/icons/house-door-fill/)).
+Both sites use the [Twemoji Waving Hand](https://github.com/jdecked/twemoji/blob/main/assets/svg/1f44b.svg)
+by Twitter and contributors ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+Astro renders the local `src/assets/favicon.svg` as a 64px PNG for browser tabs.
 The square framing and 18px corner radius are set by `.hero-photo` in CSS.
 The previous portrait remains available at `public/uploads/cropped-me.png`.
 
